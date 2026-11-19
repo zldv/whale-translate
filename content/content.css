@@ -1,0 +1,66 @@
+/* 鲸译 · 页面内译文样式
+ * 全部带 !important，尽量避免被目标网页的排版规则覆盖。
+ */
+
+.wt-translation {
+  display: block !important;
+  margin: 0.42em 0 0.12em !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0;
+  background: transparent !important;
+  box-shadow: none !important;
+  font-family: inherit !important;
+  font-size: 0.95em !important;
+  font-weight: 400 !important;
+  font-style: normal !important;
+  line-height: 1.68 !important;
+  letter-spacing: 0 !important;
+  text-align: inherit !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  text-indent: 0 !important;
+  color: inherit;
+  opacity: 1;
+  white-space: pre-wrap !important;
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+  pointer-events: auto;
+}
+
+.wt-translation[data-wt-style="soft"] {
+  padding: 0.4em 0.65em !important;
+  background: rgba(47, 109, 246, 0.075) !important;
+  border-left: 3px solid rgba(47, 109, 246, 0.45) !important;
+  border-radius: 4px !important;
+}
+
+.wt-translation[data-wt-style="underline"] {
+  border-bottom: 1px dashed rgba(47, 109, 246, 0.55) !important;
+}
+
+.wt-translation.wt-error {
+  color: #c0392b !important;
+  font-size: 0.86em !important;
+  cursor: pointer;
+  opacity: 0.9;
+}
+
+.wt-translation.wt-after {
+  margin-top: 0.35em !important;
+}
+
+.wt-translation.wt-flex-item {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* 「仅显示译文」模式下隐藏原文 */
+[data-wt-mode="replace"] > .wt-orig {
+  display: none !important;
+}
+
+.wt-orig {
+  display: inline !important;
+}

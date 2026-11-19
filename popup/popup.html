@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>鲸译</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <header class="head">
+    <div class="logo">鲸</div>
+    <div class="titles">
+      <h1>鲸译</h1>
+      <p id="statusText">沉浸式翻译</p>
+    </div>
+    <button id="settingsBtn" class="icon-btn" type="button" title="打开设置">⚙</button>
+  </header>
+
+  <button id="mainBtn" class="main-btn" type="button">
+    <span id="mainBtnText">翻译此页</span>
+    <span class="kbd">Alt + T</span>
+  </button>
+
+  <div class="rows">
+    <div class="row">
+      <label for="targetLang">翻译成</label>
+      <select id="targetLang"></select>
+    </div>
+    <div class="row">
+      <label for="engine">翻译引擎</label>
+      <select id="engine">
+        <option value="tencent">腾讯翻译（免费）</option>
+        <option value="google">Google（免费）</option>
+        <option value="openai">OpenAI 兼容</option>
+        <option value="deepl">DeepL</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="toggles">
+    <label class="toggle"><input type="checkbox" id="autoTranslate" /><span>打开网页时自动翻译</span></label>
+    <label class="toggle"><input type="checkbox" id="selectionTranslate" /><span>划词翻译</span></label>
+  </div>
+
+  <div id="notice" class="notice" hidden>
+    <span id="noticeText"></span>
+    <button id="noticeBtn" type="button">去设置</button>
+  </div>
+
+  <footer>
+    <span class="hint">在网页上选中文字即可翻译</span>
+    <button id="optionsLink" class="link" type="button">更多设置 →</button>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

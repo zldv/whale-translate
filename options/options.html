@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>鲸译 · 设置</title>
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="logo">鲸</div>
+      <div class="hero-text">
+        <h1>鲸译 · 沉浸式翻译</h1>
+        <p>把外文网页变成双语对照，像读母语一样轻松。</p>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="card-head">
+        <h2>翻译引擎</h2>
+        <span class="pill" id="enginePill">Google</span>
+      </div>
+      <p class="sub">腾讯翻译免费直连；追求更自然的译文可以接入 AI 或 DeepL。</p>
+
+      <div class="engine-grid">
+        <label class="engine-card" data-engine="tencent">
+          <input type="radio" name="engine" value="tencent" />
+          <span class="engine-name">腾讯翻译</span>
+          <span class="engine-desc">免费 · 国内直连 · 支持批量</span>
+          <span class="engine-tag">推荐</span>
+        </label>
+        <label class="engine-card" data-engine="google">
+          <input type="radio" name="engine" value="google" />
+          <span class="engine-name">Google 翻译</span>
+          <span class="engine-desc">免费 · 无需配置 · 开箱即用</span>
+          <span class="engine-tag">推荐新手</span>
+        </label>
+        <label class="engine-card" data-engine="openai">
+          <input type="radio" name="engine" value="openai" />
+          <span class="engine-name">OpenAI 兼容</span>
+          <span class="engine-desc">DeepSeek / GPT / Ollama 等</span>
+          <span class="engine-tag">译文最自然</span>
+        </label>
+        <label class="engine-card" data-engine="deepl">
+          <input type="radio" name="engine" value="deepl" />
+          <span class="engine-name">DeepL</span>
+          <span class="engine-desc">欧洲语系质量出色</span>
+          <span class="engine-tag">需 API Key</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card" id="openaiSection" hidden>
+      <div class="card-head">
+        <h2>AI 接口配置</h2>
+        <div class="presets">
+          <button type="button" class="chip" data-preset="deepseek">DeepSeek</button>
+          <button type="button" class="chip" data-preset="openai">OpenAI</button>
+          <button type="button" class="chip" data-preset="ollama">Ollama</button>
+          <button type="button" class="chip" data-preset="siliconflow">硅基流动</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="openaiBaseUrl">Base URL</label>
+        <input id="openaiBaseUrl" type="text" spellcheck="false" placeholder="https://api.deepseek.com/v1" />
+      </div>
+      <div class="field">
+        <label for="openaiKey">API Key</label>
+        <div class="input-group">
+          <input id="openaiKey" type="password" spellcheck="false" placeholder="sk-..." />
+          <button type="button" class="ghost-btn" id="toggleOpenaiKey">显示</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="openaiModel">模型</label>
+        <input id="openaiModel" type="text" spellcheck="false" placeholder="deepseek-chat" />
+      </div>
+      <p class="tip">接口需兼容 <code>/chat/completions</code>。译文质量与速度取决于所选模型。</p>
+    </section>
+
+    <section class="card" id="deeplSection" hidden>
+      <div class="card-head"><h2>DeepL</h2></div>
+      <div class="field">
+        <label for="deeplKey">API Key</label>
+        <div class="input-group">
+          <input id="deeplKey" type="password" spellcheck="false" placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx:fx" />
+          <button type="button" class="ghost-btn" id="toggleDeeplKey">显示</button>
+        </div>
+      </div>
+      <p class="tip">免费版 Key 以 <code>:fx</code> 结尾，会自动调用 api-free.deepl.com。</p>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>语言与外观</h2></div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="targetLang">翻译成</label>
+          <select id="targetLang"></select>
+        </div>
+        <div class="field">
+          <label for="sourceLang">原文语言</label>
+          <select id="sourceLang">
+            <option value="auto">自动检测</option>
+            <option value="zh-CN">中文（简体）</option>
+            <option value="zh-TW">中文（繁體）</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+            <option value="ko">한국어</option>
+            <option value="fr">Français</option>
+            <option value="de">Deutsch</option>
+            <option value="es">Español</option>
+            <option value="ru">Русский</option>
+            <option value="pt">Português</option>
+            <option value="it">Italiano</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="field">
+          <label for="displayMode">显示方式</label>
+          <select id="displayMode">
+            <option value="below">双语对照（原文 + 译文）</option>
+            <option value="replace">仅显示译文</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="textStyle">译文样式</label>
+          <select id="textStyle">
+            <option value="plain">纯文本</option>
+            <option value="soft">浅色底纹</option>
+            <option value="underline">虚线下划线</option>
+          </select>
+        </div>
+      </div>
+      <div class="field">
+        <label for="fontSize">译文字号 <span class="value" id="fontSizeValue">0.95×</span></label>
+        <input id="fontSize" type="range" min="0.8" max="1.3" step="0.05" />
+      </div>
+      <div class="field field-inline">
+        <label class="check"><input id="customColor" type="checkbox" /> 自定义译文颜色</label>
+        <input id="textColor" type="color" value="#3b6ef6" disabled />
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>行为</h2></div>
+      <div class="switch-row">
+        <div>
+          <span class="switch-title">打开网页时自动翻译</span>
+          <span class="switch-desc">也可以只对指定站点开启，见下方规则</span>
+        </div>
+        <label class="switch"><input id="autoTranslate" type="checkbox" /><span class="track"></span></label>
+      </div>
+      <div class="switch-row">
+        <div>
+          <span class="switch-title">翻译动态加载的内容</span>
+          <span class="switch-desc">滚动加载、聊天流等新内容自动补翻</span>
+        </div>
+        <label class="switch"><input id="translateDynamic" type="checkbox" /><span class="track"></span></label>
+      </div>
+      <div class="switch-row">
+        <div>
+          <span class="switch-title">选中文字显示翻译按钮</span>
+          <span class="switch-desc">划词后点小气泡查看译文</span>
+        </div>
+        <label class="switch"><input id="selectionTranslate" type="checkbox" /><span class="track"></span></label>
+      </div>
+      <div class="switch-row">
+        <div>
+          <span class="switch-title">显示悬浮球</span>
+          <span class="switch-desc">网页右下角的快捷按钮，可拖动</span>
+        </div>
+        <label class="switch"><input id="floatingBall" type="checkbox" /><span class="track"></span></label>
+      </div>
+      <div class="field">
+        <label for="concurrency">同时翻译的段落数 <span class="value" id="concurrencyValue">3</span></label>
+        <input id="concurrency" type="range" min="1" max="6" step="1" />
+        <p class="tip">数值越大越快，但更容易触发接口限流。AI 接口建议 2–3。</p>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-head"><h2>站点规则</h2></div>
+      <p class="sub">每行一个域名，例如 <code>nytimes.com</code> 或 <code>*.medium.com</code>。</p>
+      <div class="grid-2">
+        <div class="field">
+          <label for="alwaysSites">总是自动翻译</label>
+          <textarea id="alwaysSites" rows="4" spellcheck="false" placeholder="example.com"></textarea>
+        </div>
+        <div class="field">
+          <label for="neverSites">从不翻译</label>
+          <textarea id="neverSites" rows="4" spellcheck="false" placeholder="mail.google.com"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="saveBtn" class="primary" type="button">保存设置</button>
+      <button id="testBtn" class="secondary" type="button">测试翻译</button>
+      <span id="status" class="status"></span>
+    </div>
+
+    <div id="testResult" class="test-result" hidden></div>
+
+    <footer class="foot">
+      <span>鲸译 v1.0.0</span>
+      <span>所有 Key 仅保存在本机浏览器里</span>
+    </footer>
+  </div>
+  <script src="options.js"></script>
+</body>
+</html>
